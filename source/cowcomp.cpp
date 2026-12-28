@@ -10,12 +10,33 @@
 #include <stdlib.h>
 #include <string>
 
-#define COMPILER	"g++"
-#define FLAGS		"-O3 -x c++"
-#define NAME_FLAG	"-o "
-#define OUTPUT_EXEC "cow.out"
-#define OUTPUT_CPP	"cow.out.cpp"
+#if defined(_WIN32) || defined(_WIN64) // Windows x64 and x86_64
+    #define OUTPUT_EXEC cow.exe
 
+#elif defined(__APPLE__) && defined(__MACH__) // Apple MacOS
+    #define OUTPUT_EXEC cow.out
+
+#elif defined(__linux__) // Linux
+    #define OUTPUT_EXEC cow.out
+#else // Other
+    #error "The current operating system is not available"
+#endif
+
+
+#if defined(__clang__) // CLang Compiler
+	#define COMPILER	"clang++"
+	#define FLAGS		"-O3 -Wall -Wextra -x c++"
+	#define NAME_FLAG	"-o "
+	#define OUTPUT_EXEC "cow.out"
+	#define OUTPUT_CPP	"cow.cpp"
+#elif defined(__GNUC__) // GCC Compiler
+	#define COMPILER	"g++"
+	#define FLAGS		"-O3 -x c++"
+	#define NAME_FLAG	"-o "
+	#define OUTPUT_CPP	"cow.cpp"
+#else
+	#error "The current C++ compiler is not available"
+#endif
 
 //#define PRETTY(s)	fprintf( output, "\t\t\t// %s\n", s );
 #define PRETTY(s)	
